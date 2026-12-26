@@ -45,5 +45,4 @@ This task helped me understand how OOP concepts are used in practical Java appli
 **Organization:** Ascent Labs
 
 **Program:** Java Programming Internship
-
 **Task:** Task 3 – Campus Club Manager
