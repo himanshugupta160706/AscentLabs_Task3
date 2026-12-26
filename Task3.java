@@ -1,125 +1,188 @@
 import java.util.*;
-
 abstract class Member {
-    private final String name, id;
-
-    Member(String name, String id) {
-        this.name = name;
-        this.id = id;
+    private final String name,id;
+    Member(String name,String id) {
+        this.name=name;
+        this.id=id;
     }
-
     public String getName() {
         return name;
     }
-
     public String getId() {
         return id;
     }
-
     abstract String role();
-
     abstract String responsibility();
-}
-
-class President extends Member {
-    President(String n, String i) {
-        super(n, i);
+    abstract List<String> permissions();
+    public boolean canPerform(String action) {
+        return permissions().contains(action);
     }
-
+}
+class President extends Member {
+    President(String n,String i) {
+        super(n,i);
+    }
+    @Override
     String role() {
         return "President";
     }
-
+    @Override
     String responsibility() {
-        return "Leads club and makes decisions";
+        return "Leads the club";
+    }
+    @Override
+    List<String> permissions() {
+        return List.of("Manage Members","Approve Budget","Organize Events");
     }
 }
-
 class VicePresident extends Member {
-    VicePresident(String n, String i) {
-        super(n, i);
+    VicePresident(String n,String i) {
+        super(n,i);
     }
-
+    @Override
     String role() {
         return "Vice President";
     }
-
+    @Override
     String responsibility() {
-        return "Assists president in club management";
+        return "Helps manage club activities";
+    }
+    @Override
+    List<String> permissions() {
+        return List.of("Manage Members","Organize Events");
     }
 }
-
 class Treasurer extends Member {
-    Treasurer(String n, String i) {
-        super(n, i);
+    Treasurer(String n,String i) {
+        super(n,i);
     }
-
+    @Override
     String role() {
         return "Treasurer";
     }
-
+    @Override
     String responsibility() {
-        return "Manages budgets and records";
+        return "Looks after club money";
+    }
+    @Override
+    List<String> permissions() {
+        return List.of("Approve Budget","View Finances");
     }
 }
-
-class Volunteer extends Member {
-    Volunteer(String n, String i) {
-        super(n, i);
-    }
-
-    String role() {
-        return "Volunteer";
-    }
-
-    String responsibility() {
-        return "Supports events and activities";
-    }
-}
-
 class Secretary extends Member {
-    Secretary(String n, String i) {
-        super(n, i);
+    Secretary(String n,String i) {
+        super(n,i);
     }
-
+    @Override
     String role() {
         return "Secretary";
     }
-
+    @Override
     String responsibility() {
-        return "Maintains meeting minutes and records";
+        return "Keeps club records";
+    }
+    @Override
+    List<String> permissions() {
+        return List.of("Manage Records","Manage Attendance");
     }
 }
-
 class EventCoordinator extends Member {
-    EventCoordinator(String n, String i) {
-        super(n, i);
+    EventCoordinator(String n,String i) {
+        super(n,i);
     }
-
+    @Override
     String role() {
         return "Event Coordinator";
     }
-
+    @Override
     String responsibility() {
-        return "Plans and organizes club events";
+        return "Plans club events";
+    }
+    @Override
+    List<String> permissions() {
+        return List.of("Organize Events","Manage Event Schedule");
     }
 }
-
-public class Task3 {
+class Volunteer extends Member {
+    Volunteer(String n,String i) {
+        super(n,i);
+    }
+    @Override
+    String role() {
+        return "Volunteer";
+    }
+    @Override
+    String responsibility() {
+        return "Helps during events";
+    }
+    @Override
+    List<String> permissions() {
+        return List.of("Support Events");
+    }
+}
+public class Notes {
     public static void main(String[] args) {
-        List<Member> members = List.of(
-                new President("Himanshu Gupta", "C001"),
-                new Treasurer("Ayush Gupta", "C002"),
-                new Volunteer("Aman Gupta", "C003"),
-                new VicePresident("Yash Gupta", "C004"),
-                new Secretary("Rahul Sharma", "C005"),
-                new EventCoordinator("Rohan Patel", "C006"));
-        System.out.println("---------------------------CLUB MEMBER MANAGEMENT------------------------------------ ");
-        System.out.printf("%-22s %-10s %-20s %-45s%n", "NAME", "ID", "ROLE", "RESPONSIBILITY");
-        System.out.println("-------------------------------------------------------------------------------------");
-        for (Member m : members) {
-            System.out.printf("%-22s %-10s %-20s %-45s%n",
-                    m.getName(), m.getId(), m.role(), m.responsibility());
+        List<Member> members=new ArrayList<>(List.of(
+            new President("Himanshu Gupta","CLB101"),
+            new Treasurer("Aarav Mehta","CLB102"),
+            new Volunteer("Riya Sharma","CLB103"),
+            new VicePresident("Kunal Patel","CLB104"),
+            new Secretary("Neha Shah","CLB105"),
+            new EventCoordinator("Aditya Verma","CLB106")
+        ));
+        String[] actions={
+            "Manage Members","Approve Budget","Organize Events",
+            "View Finances","Manage Records","Manage Attendance",
+            "Manage Event Schedule","Support Events"
+        };
+        Scanner sc=new Scanner(System.in);
+        System.out.println("========== COLLEGE CLUB ==========");
+        System.out.printf("%-12s %-22s %-20s %-30s%n","ID","NAME","ROLE","RESPONSIBILITY");
+        System.out.println("--------------------------------------------------------------------------");
+        for(Member m:members) {
+            System.out.printf("%-12s %-22s %-20s %-30s%n",
+                m.getId(),m.getName(),m.role(),m.responsibility());
         }
+        while(true) {
+            System.out.print("\nEnter ID (or EXIT): ");
+            String id=sc.nextLine().trim();
+            if(id.equalsIgnoreCase("EXIT"))
+                break;
+            Member selected=null;
+            for(Member m:members) {
+                if(m.getId().equalsIgnoreCase(id)) {
+                    selected=m;
+                    break;
+                }
+            }
+            if(selected==null) {
+                System.out.println("Member not found!");
+                continue;
+            }
+            System.out.println("\nHi, "+selected.getName());
+            System.out.println("Role: "+selected.role());
+            System.out.println("Work: "+selected.responsibility());
+            System.out.println("\nChoose an activity:");
+            for(int i=0;i<actions.length;i++)
+                System.out.println((i+1)+". "+actions[i]);
+            System.out.print("Your choice: ");
+            try {
+                int choice=Integer.parseInt(sc.nextLine());
+                if(choice<1 || choice>actions.length) {
+                    System.out.println("Invalid choice!");
+                    continue;
+                }
+                String action=actions[choice-1];
+                System.out.println("\nActivity: "+action);
+                if(selected.canPerform(action))
+                    System.out.println("Allowed!");
+                else
+                    System.out.println("Not allowed for your role.");
+            } catch(NumberFormatException e) {
+                System.out.println("Enter a valid number!");
+            }
+        }
+        System.out.println("\nBye! Portal closed.");
+        sc.close();
     }
 }
